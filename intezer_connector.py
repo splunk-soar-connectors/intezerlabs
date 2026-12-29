@@ -101,7 +101,9 @@ class IntezerConnector(BaseConnector):
         try:
             url_analysis.send(requester=REQUESTER)
         except IntezerError as e:
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"URL analysis failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"URL analysis failed - {e}"
+            )
         result = {
             "analysis_id": url_analysis.analysis_id,
             "analysis_status": url_analysis.status.value,
@@ -125,7 +127,9 @@ class IntezerConnector(BaseConnector):
         try:
             file_analysis.send(requester=REQUESTER)
         except IntezerError as e:
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"File analysis failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"File analysis failed - {e}"
+            )
         result = {
             "analysis_id": file_analysis.analysis_id,
             "analysis_status": file_analysis.status.value,
@@ -157,7 +161,9 @@ class IntezerConnector(BaseConnector):
             file_analysis.send(**params)
         except IntezerError as e:
             self.send_progress(f"File analysis failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"File analysis failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"File analysis failed - {e}"
+            )
         result = {
             "analysis_id": file_analysis.analysis_id,
             "analysis_status": file_analysis.status.value,
@@ -184,7 +190,9 @@ class IntezerConnector(BaseConnector):
             index.send(wait=True)
         except IntezerError as e:
             self.send_progress(f"Index file failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Index file failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Index file failed - {e}"
+            )
         self.intezer_action_result.add_data({"index_id": index.index_id})
         self.intezer_action_result.update_summary({"index_id": index.index_id})
         self.send_progress(f"Index file result: {index.index_id}")
@@ -202,7 +210,9 @@ class IntezerConnector(BaseConnector):
             index.unset_indexing(wait=True)
         except IntezerError as e:
             self.send_progress(f"Unset index file failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Unset index file failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Unset index file failed - {e}"
+            )
         self.send_progress(f"Unset index file result: {index.index_id}")
         return self.intezer_action_result.set_status(phantom.APP_SUCCESS)
 
@@ -224,13 +234,17 @@ class IntezerConnector(BaseConnector):
         """
         self.send_progress("Getting file report")
         if not analysis_id and not file_hash:
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, "Must specify either analysis id or hash")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, "Must specify either analysis id or hash"
+            )
         try:
             base_summary = {"analysis_id": analysis_id, "analysis_type": "file"}
             if file_hash:
                 file_analysis = None
                 try:
-                    file_analysis = FileAnalysis.from_latest_hash_analysis(file_hash, private_only=private_only, requester=REQUESTER)
+                    file_analysis = FileAnalysis.from_latest_hash_analysis(
+                        file_hash, private_only=private_only, requester=REQUESTER
+                    )
                 except HTTPError:
                     pass
 
@@ -242,7 +256,9 @@ class IntezerConnector(BaseConnector):
                         file_analysis = FileAnalysis.from_analysis_id(ex.analysis_id)
                     except HashDoesNotExistError:
                         self.send_progress(f"Hash {file_hash} does not exist")
-                        return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Hash {file_hash} does not exist")
+                        return self.intezer_action_result.set_status(
+                            phantom.APP_ERROR, f"Hash {file_hash} does not exist"
+                        )
             else:
                 file_analysis = FileAnalysis.from_analysis_id(analysis_id)
 
@@ -250,10 +266,24 @@ class IntezerConnector(BaseConnector):
                 file_analysis.wait_for_completion()
         except IntezerError as e:
             self.send_progress(f"Get file report failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Get file report failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Get file report failed - {e}"
+            )
         if file_analysis.status != AnalysisStatusCode.FINISHED:
-            self.intezer_action_result.add_data({**base_summary, "analysis_status": file_analysis.status.value, "analysis_content": {}})
-            self.intezer_action_result.update_summary({**base_summary, "analysis_status": file_analysis.status.value, "analysis_content": {}})
+            self.intezer_action_result.add_data(
+                {
+                    **base_summary,
+                    "analysis_status": file_analysis.status.value,
+                    "analysis_content": {},
+                }
+            )
+            self.intezer_action_result.update_summary(
+                {
+                    **base_summary,
+                    "analysis_status": file_analysis.status.value,
+                    "analysis_content": {},
+                }
+            )
             self.send_progress("File analysis is still running")
             return self.intezer_action_result.set_status(phantom.APP_SUCCESS)
         try:
@@ -265,14 +295,24 @@ class IntezerConnector(BaseConnector):
                 "root-code-reuse": file_analysis.get_root_analysis().code_reuse,
             }
         except AnalysisIsStillRunningError:
-            self.intezer_action_result.add_data({**base_summary, "analysis_status": AnalysisStatusCode.IN_PROGRESS.value})
-            self.intezer_action_result.update_summary({**base_summary, "analysis_status": AnalysisStatusCode.IN_PROGRESS.value})
+            self.intezer_action_result.add_data(
+                {**base_summary, "analysis_status": AnalysisStatusCode.IN_PROGRESS.value}
+            )
+            self.intezer_action_result.update_summary(
+                {**base_summary, "analysis_status": AnalysisStatusCode.IN_PROGRESS.value}
+            )
             self.send_progress("File analysis is still running")
             return self.intezer_action_result.set_status(phantom.APP_SUCCESS)
         except IntezerError as e:
             self.send_progress(f"Get file report failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Get file report failed - {e}")
-        result = {**base_summary, "analysis_status": AnalysisStatusCode.FINISHED.value, "analysis_content": analysis}
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Get file report failed - {e}"
+            )
+        result = {
+            **base_summary,
+            "analysis_status": AnalysisStatusCode.FINISHED.value,
+            "analysis_content": analysis,
+        }
         self.intezer_action_result.add_data(result)
         self.intezer_action_result.update_summary(result)
 
@@ -293,14 +333,32 @@ class IntezerConnector(BaseConnector):
                 url_analysis.wait_for_completion()
         except IntezerError as e:
             self.send_progress(f"Get url report failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Get url report failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Get url report failed - {e}"
+            )
         if url_analysis.status != AnalysisStatusCode.FINISHED:
-            self.intezer_action_result.add_data({**base_summary, "analysis_status": url_analysis.status.value, "analysis_content": {}})
-            self.intezer_action_result.update_summary({**base_summary, "analysis_status": url_analysis.status.value, "analysis_content": {}})
+            self.intezer_action_result.add_data(
+                {
+                    **base_summary,
+                    "analysis_status": url_analysis.status.value,
+                    "analysis_content": {},
+                }
+            )
+            self.intezer_action_result.update_summary(
+                {
+                    **base_summary,
+                    "analysis_status": url_analysis.status.value,
+                    "analysis_content": {},
+                }
+            )
             self.send_progress("Url analysis is still running")
             return self.intezer_action_result.set_status(phantom.APP_SUCCESS)
 
-        result = {**base_summary, "analysis_status": AnalysisStatusCode.FINISHED.value, "analysis_content": {"analysis": url_analysis.result()}}
+        result = {
+            **base_summary,
+            "analysis_status": AnalysisStatusCode.FINISHED.value,
+            "analysis_content": {"analysis": url_analysis.result()},
+        }
         self.intezer_action_result.add_data(result)
         self.intezer_action_result.update_summary(result)
         self.send_progress("Url analysis finished")
@@ -319,7 +377,9 @@ class IntezerConnector(BaseConnector):
             alert_details = alert.result()
         except IntezerError as e:
             self.send_progress(f"Get alert failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Get alert failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Get alert failed - {e}"
+            )
         self.intezer_action_result.add_data(alert_details)
         self.intezer_action_result.update_summary(alert_details)
         self.send_progress("Alert finished")
@@ -340,13 +400,23 @@ class IntezerConnector(BaseConnector):
             return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Invalid json - {e}")
         self.send_progress("Submitting alert")
         try:
-            alert = Alert.send(raw_alert=alert_details, source=source, alert_mapping=mapping_details, api=self.api, alert_sender=REQUESTER)
+            alert = Alert.send(
+                raw_alert=alert_details,
+                source=source,
+                alert_mapping=mapping_details,
+                api=self.api,
+                alert_sender=REQUESTER,
+            )
         except InvalidAlertMappingError as e:
             self.send_progress(f"Invalid alert mapping - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Invalid alert mapping - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Invalid alert mapping - {e}"
+            )
         except IntezerError as e:
             self.send_progress(f"Alert submission failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Alert submission failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Alert submission failed - {e}"
+            )
 
         self.intezer_action_result.add_data({"alert_id": alert.alert_id})
         self.intezer_action_result.update_summary({"alert_id": alert.alert_id})
@@ -365,13 +435,19 @@ class IntezerConnector(BaseConnector):
             return self.intezer_action_result.set_status(status)
         self.send_progress(f"Submitting suspicious email {vault_id}")
         try:
-            alert = Alert.send_phishing_email(email_path=file_path, api=self.api, alert_sender=REQUESTER)
+            alert = Alert.send_phishing_email(
+                email_path=file_path, api=self.api, alert_sender=REQUESTER
+            )
         except OSError as e:
             self.send_progress(f"Failed - Email file not found - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Email file not found - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Email file not found - {e}"
+            )
         except IntezerError as e:
             self.send_progress(f"Alert submission failed - {e}")
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Alert submission failed - {e}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Alert submission failed - {e}"
+            )
 
         self.intezer_action_result.add_data({"alert_id": alert.alert_id})
         self.intezer_action_result.update_summary({"alert_id": alert.alert_id})
@@ -395,23 +471,31 @@ class IntezerConnector(BaseConnector):
         action_id = self.get_action_identifier()
         self.intezer_action_result = self.add_action_result(ActionResult(dict(param)))
         if action_id not in self.action_mapper:
-            return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Unknown action {action_id}")
+            return self.intezer_action_result.set_status(
+                phantom.APP_ERROR, f"Unknown action {action_id}"
+            )
         return self.action_mapper[action_id](**param)
 
     def _locate_file_path(self, vault_id: str):
         try:
             _, _, file_info = ph_rules.vault_info(vault_id=vault_id)
             if not file_info:
-                return self.intezer_action_result.set_status(phantom.APP_ERROR, "Could not retrieve vault file")
+                return self.intezer_action_result.set_status(
+                    phantom.APP_ERROR, "Could not retrieve vault file"
+                )
             file_info = next(iter(file_info))
 
             file_path = file_info["path"]
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
             if "List index out of range" in error_message:
-                return self.intezer_action_result.set_status(phantom.APP_ERROR, "Unable to retrieve file from vault. Invalid vault_id.")
+                return self.intezer_action_result.set_status(
+                    phantom.APP_ERROR, "Unable to retrieve file from vault. Invalid vault_id."
+                )
             else:
-                return self.intezer_action_result.set_status(phantom.APP_ERROR, f"Unable to retrieve file from vault: {error_message}")
+                return self.intezer_action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to retrieve file from vault: {error_message}"
+                )
         return file_path, self.intezer_action_result.set_status(phantom.APP_SUCCESS)
 
     def _get_temp_path(self, file_hash):
@@ -437,7 +521,9 @@ class IntezerConnector(BaseConnector):
         file_name = f"{file_hash}{file_ext}"
 
         # move the file to the vault
-        vault_ret_dict = Vault.add_attachment(file_location=file_path, container_id=self.get_container_id(), file_name=file_name)
+        vault_ret_dict = Vault.add_attachment(
+            file_location=file_path, container_id=self.get_container_id(), file_name=file_name
+        )
 
         current_data = {}
 
@@ -449,7 +535,8 @@ class IntezerConnector(BaseConnector):
             action_result.add_data(current_data)
             action_result.update_summary(current_data)
             action_result.set_status(
-                phantom.APP_SUCCESS, f"File successfully retrieved and added to vault - vault_id = {vault_ret_dict[phantom.APP_JSON_HASH]}"
+                phantom.APP_SUCCESS,
+                f"File successfully retrieved and added to vault - vault_id = {vault_ret_dict[phantom.APP_JSON_HASH]}",
             )
         else:
             action_result.set_status(phantom.APP_ERROR, phantom.APP_ERR_FILE_ADD_TO_VAULT)
@@ -461,7 +548,9 @@ class IntezerConnector(BaseConnector):
             shutil.rmtree(local_dir)
         except Exception as e:
             action_result.set_status(phantom.APP_ERROR, phantom.APP_ERR_FILE_ADD_TO_VAULT)
-            action_result.append_to_message(f"Unable to remove temporary directory {local_dir} - {e}")
+            action_result.append_to_message(
+                f"Unable to remove temporary directory {local_dir} - {e}"
+            )
 
         return action_result.get_status()
 
@@ -474,7 +563,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
