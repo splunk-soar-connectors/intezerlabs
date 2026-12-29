@@ -44,7 +44,6 @@ from requests.exceptions import HTTPError
 
 from intezer_consts import INTEZER_JSON_APIKEY, REQUESTER
 
-
 try:
     import phantom.app as phantom
     import phantom.rules as ph_rules
