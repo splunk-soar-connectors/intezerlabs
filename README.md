@@ -1,7 +1,7 @@
 # Intezer
 
 Publisher: Intezer Labs <br>
-Connector Version: 1.1.1 <br>
+Connector Version: 1.2.0 <br>
 Product Vendor: Intezer Labs <br>
 Product Name: Intezer <br>
 Minimum Product Version: 7.0.0
@@ -11,7 +11,7 @@ Intezer connector for Splunk SOAR enables security teams to automate the analysi
 # Intezer Labs
 
 Publisher: Intezer Labs\
-Connector Version: 1.1.0\
+Connector Version: 1.2.0\
 Product Vendor: Intezer Labs\
 Product Name: Intezer\
 Product Version Supported (regex): ".\*"\
