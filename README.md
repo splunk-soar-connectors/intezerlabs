@@ -1,21 +1,21 @@
 # Intezer
 
-Publisher: Intezer Labs \
-Connector Version: 1.1.1 \
-Product Vendor: Intezer Labs \
-Product Name: Intezer \
-Minimum Product Version: 5.5.0
+Publisher: Intezer Labs <br>
+Connector Version: 1.1.1 <br>
+Product Vendor: Intezer Labs <br>
+Product Name: Intezer <br>
+Minimum Product Version: 7.0.0
 
 Intezer connector for Splunk SOAR enables security teams to automate the analysis, detection, and response of threats by integrating Intezer's technology into their Splunk workflows
 
 # Intezer Labs
 
 Publisher: Intezer Labs\
-Connector Version: 1.1.1\
+Connector Version: 1.1.0\
 Product Vendor: Intezer Labs\
 Product Name: Intezer\
 Product Version Supported (regex): ".\*"\
-Minimum Product Version: 5.5.0
+Minimum Product Version: 7.0.0
 
 ## About Intezer Splunk SOAR Connector
 
@@ -316,23 +316,23 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[detonate file](#action-detonate-file) - Analyze a file from Splunk vault with Intezer \
-[detonate hash](#action-detonate-hash) - Analyze a file hash (SHA1, SHA256, or MD5) with Intezer \
-[get file report](#action-get-file-report) - Get a file analysis report based on an analysis ID or a file hash \
-[detonate url](#action-detonate-url) - Analyze a suspicious URL with Intezer \
-[get url report](#action-get-url-report) - Get a URL analysis report based on a URL analysis ID \
-[get alert](#action-get-alert) - Get an ingested alert triage and response information using alert ID \
-[submit alert](#action-submit-alert) - Submit a new alert, including the raw alert information, to Intezer for processing \
-[submit suspicious email](#action-submit-suspicious-email) - Submit a suspicious phishing email in a raw format (.MSG or .EML) to Intezer for processing \
-[index file](#action-index-file) - Index the file's genes into the organizational database \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[detonate file](#action-detonate-file) - Analyze a file from Splunk vault with Intezer <br>
+[detonate hash](#action-detonate-hash) - Analyze a file hash (SHA1, SHA256, or MD5) with Intezer <br>
+[get file report](#action-get-file-report) - Get a file analysis report based on an analysis ID or a file hash <br>
+[detonate url](#action-detonate-url) - Analyze a suspicious URL with Intezer <br>
+[get url report](#action-get-url-report) - Get a URL analysis report based on a URL analysis ID <br>
+[get alert](#action-get-alert) - Get an ingested alert triage and response information using alert ID <br>
+[submit alert](#action-submit-alert) - Submit a new alert, including the raw alert information, to Intezer for processing <br>
+[submit suspicious email](#action-submit-suspicious-email) - Submit a suspicious phishing email in a raw format (.MSG or .EML) to Intezer for processing <br>
+[index file](#action-index-file) - Index the file's genes into the organizational database <br>
 [unset index file](#action-unset-index-file) - Unset file's indexing
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 Test connection with Intezer.
@@ -349,7 +349,7 @@ No Output
 
 Analyze a file from Splunk vault with Intezer
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 Analyze a file from Splunk Vault. The action returns the analysis ID and status.
@@ -381,7 +381,7 @@ action_result.summary | string | | |
 
 Analyze a file hash (SHA1, SHA256, or MD5) with Intezer
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 Analyze a hash from Splunk Vault. The action returns the analysis ID and status.
@@ -411,7 +411,7 @@ action_result.summary | string | | |
 
 Get a file analysis report based on an analysis ID or a file hash
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Get a file analysis report based on an analysis ID or a file hash.
@@ -456,7 +456,7 @@ action_result.summary | string | | |
 
 Analyze a suspicious URL with Intezer
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 Analyze a suspicious URL with Intezer.
@@ -484,7 +484,7 @@ action_result.summary | string | | |
 
 Get a URL analysis report based on a URL analysis ID
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Get a URL analysis report based on a URL analysis ID.
@@ -525,7 +525,7 @@ action_result.summary | string | | |
 
 Get an ingested alert triage and response information using alert ID
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Get an ingested alert triage and response information using alert ID.
@@ -571,7 +571,7 @@ action_result.summary | string | | |
 
 Submit a new alert, including the raw alert information, to Intezer for processing
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 Submit a new alert, including the raw alert information, to Intezer for processing.
@@ -603,7 +603,7 @@ action_result.data | string | | |
 
 Submit a suspicious phishing email in a raw format (.MSG or .EML) to Intezer for processing
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 Submit a suspicious phishing email in a raw format (.MSG or .EML) to Intezer for processing.
@@ -631,7 +631,7 @@ action_result.summary | string | | |
 
 Index the file's genes into the organizational database
 
-Type: **correct** \
+Type: **correct** <br>
 Read only: **False**
 
 Index the file's genes into the organizational database.
@@ -663,7 +663,7 @@ action_result.summary | string | | |
 
 Unset file's indexing
 
-Type: **correct** \
+Type: **correct** <br>
 Read only: **False**
 
 Unset file's indexing.
@@ -690,7 +690,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

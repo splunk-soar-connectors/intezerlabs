@@ -5,7 +5,7 @@ Connector Version: 1.1.0\
 Product Vendor: Intezer Labs\
 Product Name: Intezer\
 Product Version Supported (regex): ".\*"\
-Minimum Product Version: 5.5.0
+Minimum Product Version: 7.0.0
 
 ## About Intezer Splunk SOAR Connector
 
