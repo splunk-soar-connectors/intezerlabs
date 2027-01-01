@@ -1,4 +1,4 @@
-# File: intezer_consts.py
+# This source file is intezer_consts.py.
 #
 # Copyright (c) Intezer Labs, 2023-2025
 #

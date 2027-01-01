@@ -1,4 +1,4 @@
-# File: intezer_connector.py
+# This source file is intezer_connector.py.
 #
 # Copyright (c) Intezer Labs, 2023-2025
 #
